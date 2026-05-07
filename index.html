@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Theory of Computation — Exam Study Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+  :root {
+    --bg: #0d0f14;
+    --surface: #13161e;
+    --card: #1a1e28;
+    --border: #252a38;
+    --accent: #5be4c6;
+    --accent2: #f7c948;
+    --accent3: #ff6b6b;
+    --accent4: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #7a8399;
+    --code-bg: #0a0c10;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lora', serif;
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  #sidebar {
+    width: 270px;
+    min-height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    position: fixed;
+    left: 0; top: 0; bottom: 0;
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar-header {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .sidebar-header p {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .nav-section {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 4px 20px 8px;
+  }
+  .nav-item {
+    display: block;
+    padding: 8px 20px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+  }
+  .nav-item:hover { color: var(--text); background: rgba(91,228,198,0.05); }
+  .nav-item.active { color: var(--accent); border-left-color: var(--accent); background: rgba(91,228,198,0.07); }
+
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-hot { background: rgba(255,107,107,0.2); color: var(--accent3); }
+  .badge-imp { background: rgba(247,201,72,0.2); color: var(--accent2); }
+
+  /* MAIN */
+  #main {
+    margin-left: 270px;
+    flex: 1;
+    padding: 40px 48px;
+    max-width: 960px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+  .page-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .page-subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent);
+    margin: 36px 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin: 24px 0 8px;
+  }
+  h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent4);
+    margin: 16px 0 6px;
+  }
+
+  p { line-height: 1.75; font-size: 15px; color: #c8d0e0; margin-bottom: 12px; }
+  li { line-height: 1.7; font-size: 15px; color: #c8d0e0; margin-bottom: 5px; }
+  ul, ol { padding-left: 22px; margin-bottom: 14px; }
+
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    margin: 14px 0 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #a8d8c8;
+  }
+
+  .callout {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 4px solid;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .callout-def { background: rgba(91,228,198,0.06); border-color: var(--accent); }
+  .callout-warn { background: rgba(247,201,72,0.06); border-color: var(--accent2); }
+  .callout-tip { background: rgba(167,139,250,0.06); border-color: var(--accent4); }
+  .callout-danger { background: rgba(255,107,107,0.06); border-color: var(--accent3); }
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .callout-def .callout-label { color: var(--accent); }
+  .callout-warn .callout-label { color: var(--accent2); }
+  .callout-tip .callout-label { color: var(--accent4); }
+  .callout-danger .callout-label { color: var(--accent3); }
+
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+  th {
+    background: var(--card);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+  td { padding: 10px 14px; border: 1px solid var(--border); color: #c8d0e0; vertical-align: top; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .step-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 14px 0;
+  }
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 50%;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+  .step-row { display: flex; align-items: flex-start; margin-bottom: 12px; }
+  .step-row:last-child { margin-bottom: 0; }
+
+  .tag-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .tag-green { background: rgba(91,228,198,0.1); color: var(--accent); border-color: rgba(91,228,198,0.3); }
+  .tag-yellow { background: rgba(247,201,72,0.1); color: var(--accent2); border-color: rgba(247,201,72,0.3); }
+  .tag-red { background: rgba(255,107,107,0.1); color: var(--accent3); border-color: rgba(255,107,107,0.3); }
+  .tag-purple { background: rgba(167,139,250,0.1); color: var(--accent4); border-color: rgba(167,139,250,0.3); }
+
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
+  .home-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .home-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .home-card .icon { font-size: 24px; margin-bottom: 10px; }
+  .home-card h3 { font-size: 14px; margin: 0 0 4px; color: var(--text); }
+  .home-card p { font-size: 12px; margin: 0; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  strong { color: var(--text); font-weight: 600; }
+  em { color: var(--accent2); font-style: italic; }
+
+  .exam-q {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent3);
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+  .exam-q .q-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent3);
+    margin-bottom: 8px;
+  }
+  .exam-q p { margin: 0 0 10px; }
+  .exam-q pre { margin: 8px 0 0; }
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h1>Theory of Computation</h1>
+    <p>Exam Study Guide · Hopcroft et al.</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Overview</div>
+    <a class="nav-item active" onclick="show('home')">🏠 Home</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Chapter 5 — CFG</div>
+    <a class="nav-item" onclick="show('cfg-intro')">1. What is a CFG? <span class="badge badge-imp">IMP</span></a>
+    <a class="nav-item" onclick="show('cfg-design')">2. Designing CFGs</a>
+    <a class="nav-item" onclick="show('derivation')">3. Left/Right Derivation <span class="badge badge-hot">HOT</span></a>
+    <a class="nav-item" onclick="show('grammar-deriv')">4. Derivation Using Grammar</a>
+    <a class="nav-item" onclick="show('parse-tree')">5. Parse Trees <span class="badge badge-hot">HOT</span></a>
+    <a class="nav-item" onclick="show('ambiguity')">6. Ambiguous Grammars <span class="badge badge-hot">HOT</span></a>
+    <a class="nav-item" onclick="show('unamb')">7. Removing Ambiguity</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Chapter 6 — PDA</div>
+    <a class="nav-item" onclick="show('pda-basic')">8. PDA Basics</a>
+    <a class="nav-item" onclick="show('pda-action')">9. PDA Actions &amp; δ Function <span class="badge badge-imp">IMP</span></a>
+    <a class="nav-item" onclick="show('pda-diagram')">10. Transition Diagram <span class="badge badge-hot">HOT</span></a>
+    <a class="nav-item" onclick="show('pda-string')">11. String Acceptance by PDA</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Chapter 7 — CNF</div>
+    <a class="nav-item" onclick="show('cnf')">12. Chomsky Normal Form <span class="badge badge-hot">HOT</span></a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Chapter 8 — Turing Machine</div>
+    <a class="nav-item" onclick="show('church')">13. Church-Turing Thesis</a>
+    <a class="nav-item" onclick="show('tm-detail')">14. Turing Machine Details <span class="badge badge-hot">HOT</span></a>
+    <a class="nav-item" onclick="show('tm-id')">15. TM IDs &amp; Simulation <span class="badge badge-imp">IMP</span></a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Chapter 2 — NFA</div>
+    <a class="nav-item" onclick="show('dfa-nfa')">16. DFA vs NFA <span class="badge badge-imp">IMP</span></a>
+    <a class="nav-item" onclick="show('nfa-design')">17. NFA Design</a>
+    <a class="nav-item" onclick="show('subset')">18. Subset Construction <span class="badge badge-hot">HOT</span></a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="page-title">Exam Study Guide</div>
+  <div class="page-subtitle">Theory of Computation · Based on Hopcroft, Motwani &amp; Ullman (3rd Ed.)</div>
+  <p>This guide covers all topics from your suggestion sheet. Click any section in the sidebar or use the cards below.</p>
+  <div class="home-grid">
+    <div class="home-card" onclick="show('cfg-intro')"><div class="icon">📐</div><h3>CFG</h3><p>Ch. 5 · Definition &amp; Design</p></div>
+    <div class="home-card" onclick="show('derivation')"><div class="icon">🌳</div><h3>Derivations</h3><p>Ch. 5 · Left/Right &amp; Trees</p></div>
+    <div class="home-card" onclick="show('ambiguity')"><div class="icon">⚠️</div><h3>Ambiguity</h3><p>Ch. 5 · Prove &amp; Remove</p></div>
+    <div class="home-card" onclick="show('pda-action')"><div class="icon">📦</div><h3>PDA</h3><p>Ch. 6 · δ Function &amp; Diagrams</p></div>
+    <div class="home-card" onclick="show('cnf')"><div class="icon">🔁</div><h3>CNF</h3><p>Ch. 7 · CFG → CNF Steps</p></div>
+    <div class="home-card" onclick="show('tm-detail')"><div class="icon">💻</div><h3>Turing Machine</h3><p>Ch. 8 · Full Details</p></div>
+    <div class="home-card" onclick="show('subset')"><div class="icon">🔀</div><h3>NFA → DFA</h3><p>Ch. 2 · Subset Construction</p></div>
+  </div>
+  <div class="callout callout-warn">
+    <div class="callout-label">⚡ Hot Topics</div>
+    Parse trees, ambiguity proof, CFG→CNF conversion, PDA transition diagrams, TM IDs, and NFA→DFA subset construction are the highest-priority topics per your suggestion sheet.
+  </div>
+</div>
+
+<!-- 1. WHAT IS A CFG -->
+<div id="cfg-intro" class="section">
+  <div class="page-title">1. Context-Free Grammar (CFG)</div>
+  <div class="page-subtitle">Chapter 5 — Hopcroft et al.</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 Formal Definition</div>
+    A <strong>Context-Free Grammar</strong> is a 4-tuple <code>G = (V, T, P, S)</code> where:<br>
+    • <strong>V</strong> = finite set of <em>variables</em> (non-terminals), e.g., {S, A, B}<br>
+    • <strong>T</strong> = finite set of <em>terminals</em> (actual symbols), e.g., {a, b, 0, 1}<br>
+    • <strong>P</strong> = finite set of <em>productions</em> (rules) of the form <code>A → α</code><br>
+    • <strong>S ∈ V</strong> = the <em>start symbol</em>
+  </div>
+
+  <h2>Productions (Rules)</h2>
+  <p>Each production has the form: <code>Variable → String of (Variables ∪ Terminals)</code></p>
+  <p>The right-hand side (body) can contain any mix of variables and terminals, including the empty string ε.</p>
+
+  <pre>
+Example: Grammar for {aⁿbⁿ | n ≥ 1}
+
+  S → aSb | ab
+
+This generates: ab, aabb, aaabbb, ...
+  </pre>
+
+  <h2>Language of a CFG</h2>
+  <p>The <strong>language generated by G</strong>, written <code>L(G)</code>, is the set of all terminal strings derivable from the start symbol S:</p>
+  <pre>
+  L(G) = { w ∈ T* | S ⟹* w }
+  </pre>
+
+  <h2>Why "Context-Free"?</h2>
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 Key Insight</div>
+    A grammar is "context-free" because a variable <code>A</code> can always be replaced by its body <strong>regardless of the surrounding symbols</strong>. In contrast, context-sensitive grammars restrict replacement based on context.
+  </div>
+
+  <h2>Context-Free Language (CFL)</h2>
+  <p>A language is a <strong>Context-Free Language</strong> if and only if some CFG generates it. Every regular language is also a CFL, but not vice versa.</p>
+
+  <pre>
+Examples of CFLs:
+  • {aⁿbⁿ | n ≥ 0}     → S → aSb | ε
+  • Palindromes over {a,b}
+  • Balanced parentheses
+  • Simple arithmetic expressions
+  </pre>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">📝 Exam Tip</div>
+    When asked "Is this a CFG?", check: (1) Does every rule have exactly one variable on the left side? (2) Are V, T, P, S all defined? A grammar with multiple symbols on the left of → is NOT a CFG.
+  </div>
+</div>
+
+<!-- 2. DESIGNING CFGs -->
+<div id="cfg-design" class="section">
+  <div class="page-title">2. Designing CFGs for Different Languages</div>
+  <div class="page-subtitle">Chapter 5 — Systematic Approach</div>
+
+  <h2>Strategy for CFG Design</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div>Understand the <strong>structure</strong> of the language — what pattern do strings follow?</div></div>
+    <div class="step-row"><span class="step-number">2</span><div>Identify <strong>recursive structure</strong> — can the language be built from smaller versions of itself?</div></div>
+    <div class="step-row"><span class="step-number">3</span><div>Write rules that capture the pattern, using a start symbol.</div></div>
+    <div class="step-row"><span class="step-number">4</span><div>Add a <strong>base case</strong> to stop the recursion.</div></div>
+  </div>
+
+  <h2>Common Design Patterns</h2>
+
+  <h3>Pattern 1: Equal Counts — {aⁿbⁿ}</h3>
+  <pre>
+S → aSb | ε        (generates aⁿbⁿ for n ≥ 0)
+S → aSb | ab       (generates aⁿbⁿ for n ≥ 1)
+  </pre>
+
+  <h3>Pattern 2: Palindromes — {w | w = wᴿ}</h3>
+  <pre>
+S → aSa | bSb | a | b | ε
+  (generates all palindromes over {a,b})
+  </pre>
+
+  <h3>Pattern 3: Strings with Unequal Counts</h3>
+  <pre>
+L = {aⁱbʲ | i ≠ j}
+  → Use: L = {aⁱbʲ | i > j} ∪ {aⁱbʲ | i < j}
+  
+S → S₁ | S₂
+S₁ → aS₁b | aA    (more a's than b's)
+A  → aA | ε
+S₂ → aS₂b | Bb    (more b's than a's)
+B  → bB | ε
+  </pre>
+
+  <h3>Pattern 4: Arithmetic Expressions</h3>
+  <pre>
+E → E + T | T
+T → T * F | F
+F → (E) | id
+  </pre>
+
+  <h3>Pattern 5: Balanced Parentheses</h3>
+  <pre>
+S → SS | (S) | ε
+  </pre>
+
+  <h3>Pattern 6: Strings NOT ending in a specific pattern</h3>
+  <pre>
+L = {w ∈ {0,1}* | w does not end in 01}
+  → Build from regular expression, then convert grammar
+  </pre>
+
+  <h2>Union of Two CFLs</h2>
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 Useful Trick</div>
+    If L = L₁ ∪ L₂ and you have grammars G₁ (with start S₁) and G₂ (with start S₂), create:<br><code>S → S₁ | S₂</code><br>and combine all productions. This is the <strong>union construction</strong> for CFGs.
+  </div>
+
+  <div class="exam-q">
+    <div class="q-label">🎯 Typical Exam Question</div>
+    <p>Design a CFG for <code>L = {aⁱbʲcᵏ | i = j or j = k}</code></p>
+    <pre>
+S  → S₁C | AS₂      (two cases: i=j or j=k)
+S₁ → aS₁b | ε       (i = j part)
+C  → cC | ε          (any number of c's)
+S₂ → bS₂c | ε       (j = k part)
+A  → aA | ε          (any number of a's)
+    </pre>
+  </div>
+</div>
+
+<!-- 3. DERIVATIONS -->
+<div id="derivation" class="section">
+  <div class="page-title">3. Leftmost & Rightmost Derivation</div>
+  <div class="page-subtitle">Chapter 5 — Hopcroft et al.</div>
+
+  <h2>What is a Derivation?</h2>
+  <div class="callout callout-def">
+    <div class="callout-label">📖 Definition</div>
+    A <strong>derivation</strong> is a sequence of steps where we start at the start symbol S and apply productions until we reach a terminal string. Each step replaces one variable with its production body.
+    <br><br>
+    We write <code>α ⟹ β</code> to mean "α derives β in one step."<br>
+    We write <code>α ⟹* β</code> to mean "α derives β in zero or more steps."
+  </div>
+
+  <h2>Leftmost Derivation (LMD)</h2>
+  <p>At each step, replace the <strong>leftmost variable</strong> (the variable furthest to the left in the current sentential form).</p>
+
+  <pre>
+Grammar:  E → E+E | E*E | (E) | a
+
+Leftmost derivation of  a+a*a :
+
+  E
+  ⟹ E+E          (replace leftmost E)
+  ⟹ a+E          (replace leftmost E → a)
+  ⟹ a+E*E        (replace leftmost E → E*E)
+  ⟹ a+a*E        (replace leftmost E → a)
+  ⟹ a+a*a        (replace leftmost E → a)
+  </pre>
+
+  <h2>Rightmost Derivation (RMD)</h2>
+  <p>At each step, replace the <strong>rightmost variable</strong> (the variable furthest to the right).</p>
+
+  <pre>
+Rightmost derivation of  a+a*a :
+
+  E
+  ⟹ E+E          (replace E)
+  ⟹ E+E*E        (replace rightmost E)
+  ⟹ E+E*a        (replace rightmost E → a)
+  ⟹ E+a*a        (replace rightmost E → a)
+  ⟹ a+a*a        (replace rightmost E → a)
+  </pre>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">⚡ Key Distinction</div>
+    • <strong>Leftmost derivation:</strong> always pick the leftmost variable to expand<br>
+    • <strong>Rightmost derivation:</strong> always pick the rightmost variable to expand<br>
+    • Both produce the same string, but may produce <strong>different parse trees</strong> if the grammar is ambiguous<br>
+    • If grammar is <strong>unambiguous</strong>, both derivations produce the same (unique) parse tree
+  </div>
+
+  <h2>Sentential Form</h2>
+  <p>Any string α (mix of variables and terminals) that S derives is called a <strong>sentential form</strong>. If α contains only terminals, it's a <strong>sentence</strong> (a word in L(G)).</p>
+
+  <table>
+    <tr><th>Concept</th><th>Meaning</th></tr>
+    <tr><td>Sentential form</td><td>Any string derivable from S (may contain variables)</td></tr>
+    <tr><td>Left sentential form</td><td>Sentential form obtained by leftmost derivation</td></tr>
+    <tr><td>Right sentential form</td><td>Sentential form obtained by rightmost derivation</td></tr>
+    <tr><td>Sentence</td><td>A terminal string in L(G)</td></tr>
+  </table>
+
+  <div class="exam-q">
+    <div class="q-label">🎯 Exam Question Type</div>
+    <p>Show the leftmost and rightmost derivation of <code>id + id * id</code> using the expression grammar.</p>
+    <pre>
+Grammar:
+  E → E+T | T
+  T → T*F | F
+  F → (E) | id
+
+Leftmost derivation:
+  E ⟹ E+T ⟹ T+T ⟹ F+T ⟹ id+T ⟹ id+T*F ⟹ id+F*F ⟹ id+id*F ⟹ id+id*id
+
+Rightmost derivation:
+  E ⟹ E+T ⟹ E+T*F ⟹ E+T*id ⟹ E+F*id ⟹ E+id*id ⟹ T+id*id ⟹ F+id*id ⟹ id+id*id
+    </pre>
+  </div>
+</div>
+
+<!-- 4. DERIVATION USING GRAMMAR -->
+<div id="grammar-deriv" class="section">
+  <div class="page-title">4. Derivation Using Grammar</div>
+  <div class="page-subtitle">Chapter 5 — Step-by-Step Practice</div>
+
+  <h2>How to Derive a String</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div>Start with the <strong>start symbol S</strong></div></div>
+    <div class="step-row"><span class="step-number">2</span><div>Choose a variable in the current string</div></div>
+    <div class="step-row"><span class="step-number">3</span><div>Replace it with the <strong>body of one of its productions</strong></div></div>
+    <div class="step-row"><span class="step-number">4</span><div>Repeat until only terminals remain</div></div>
+  </div>
+
+  <h2>Example 1 — Simple Grammar</h2>
+  <pre>
+Grammar:   S → aSb | ε
+
+Derive "aaabbb":
+
+  S
+  ⟹ aSb          (apply S → aSb)
+  ⟹ aaSbb        (apply S → aSb to inner S)
+  ⟹ aaaSbbb      (apply S → aSb to inner S)
+  ⟹ aaabbb       (apply S → ε)
+  </pre>
+
+  <h2>Example 2 — Multiple Variables</h2>
+  <pre>
+Grammar:   S → AB
+           A → aA | a
+           B → bB | b
+
+Derive "aaabb":
+
+  S
+  ⟹ AB           (S → AB)
+  ⟹ aAB          (A → aA)
+  ⟹ aaB          (A → a)   [now A is done]
+  ⟹ aabB         (B → bB)
+  ⟹ aabb         (B → b)
+
+  Result: "aabb" ✓  (not aaabb; for aaabb use A → aA → aaA → aaa)
+  </pre>
+
+  <h2>Notation Summary</h2>
+  <table>
+    <tr><th>Notation</th><th>Meaning</th></tr>
+    <tr><td><code>A ⟹ α</code></td><td>One-step derivation: apply one production</td></tr>
+    <tr><td><code>A ⟹⁺ α</code></td><td>One or more steps (non-trivial derivation)</td></tr>
+    <tr><td><code>A ⟹* α</code></td><td>Zero or more steps (includes A ⟹* A)</td></tr>
+    <tr><td><code>A ⟹ₗₘ α</code></td><td>Leftmost derivation step</td></tr>
+    <tr><td><code>A ⟹ᵣₘ α</code></td><td>Rightmost derivation step</td></tr>
+  </table>
+
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 Pro Tip for Exams</div>
+    When asked to "derive using the grammar," show every single step on its own line. Each step should differ from the previous by exactly one production application. Mark which production you applied, e.g., "(apply S → aSb)".
+  </div>
+</div>
+
+<!-- 5. PARSE TREES -->
+<div id="parse-tree" class="section">
+  <div class="page-title">5 & 6. Parse Trees & How to Build Them</div>
+  <div class="page-subtitle">Chapter 5 — HOT TOPIC</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 Definition</div>
+    A <strong>parse tree</strong> (or derivation tree) is a tree representation of a derivation where:<br>
+    • Root = start symbol<br>
+    • Interior nodes = variables<br>
+    • Leaves = terminals or ε<br>
+    • Children of a node A represent the body of a production A → α
+  </div>
+
+  <h2>Rules for Building a Parse Tree</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div>Draw the <strong>start symbol</strong> as the root node</div></div>
+    <div class="step-row"><span class="step-number">2</span><div>For each derivation step <code>A → X₁X₂...Xₙ</code>, draw children <code>X₁, X₂, ..., Xₙ</code> under node A</div></div>
+    <div class="step-row"><span class="step-number">3</span><div>If a child is a <strong>terminal</strong>, it becomes a leaf (no further expansion)</div></div>
+    <div class="step-row"><span class="step-number">4</span><div>If a child is a <strong>variable</strong>, expand it using the appropriate production</div></div>
+    <div class="step-row"><span class="step-number">5</span><div>Read the leaves left-to-right to get the <strong>yield</strong> (the derived string)</div></div>
+  </div>
+
+  <h2>Example: Parse Tree for "a+a*a"</h2>
+  <pre>
+Grammar:  E → E+E | E*E | a
+
+Parse Tree for a+a*a  (one possible tree):
+
+           E
+         / | \
+        E  +  E
+        |    / | \
+        a   E  *  E
+            |     |
+            a     a
+
+Yield (read leaves left-to-right): a + a * a ✓
+  </pre>
+
+  <h2>Another Parse Tree for the Same String</h2>
+  <pre>
+           E
+         / | \
+        E  *  E
+       /|\    |
+      E + E   a
+      |   |
+      a   a
+
+Yield: a + a * a ✓  (same string, DIFFERENT tree → AMBIGUOUS grammar!)
+  </pre>
+
+  <h2>Parse Tree for Unambiguous Grammar</h2>
+  <pre>
+Grammar:  E → E+T | T
+          T → T*F | F
+          F → a
+
+Parse Tree for  a+a*a  (UNIQUE tree):
+
+            E
+           / \
+          E + T
+          |  / \
+          T T * F
+          | |   |
+          F F   a
+          | |
+          a a
+
+This tree is UNIQUE — grammar is unambiguous.
+  </pre>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">📝 Key Property</div>
+    • Leftmost and rightmost derivations correspond to the <strong>same parse tree</strong> (they differ only in ORDER of expansion)<br>
+    • Two DIFFERENT parse trees for the same string → grammar is <strong>ambiguous</strong><br>
+    • The <strong>yield</strong> of a parse tree is always the derived terminal string
+  </div>
+
+  <div class="exam-q">
+    <div class="q-label">🎯 Exam Question</div>
+    <p>Draw the parse tree for the string <code>id * id + id</code> using the grammar E → E+T | T, T → T*F | F, F → id.</p>
+    <pre>
+Step 1 — Derive:
+  E ⟹ E+T ⟹ T+T ⟹ T*F+T ⟹ F*F+T ⟹ id*F+T ⟹ id*id+T ⟹ id*id+F ⟹ id*id+id
+
+Step 2 — Tree:
+              E
+             / \
+            E + T
+           / \   \
+          T * F   F
+         / \  |   |
+        F   F id  id
+        |   |
+        id  id
+    </pre>
+  </div>
+</div>
+
+<!-- 6. AMBIGUITY -->
+<div id="ambiguity" class="section">
+  <div class="page-title">7. Ambiguous Grammars — Proving Ambiguity</div>
+  <div class="page-subtitle">Chapter 5 — HOT TOPIC</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 Definition</div>
+    A grammar G is <strong>ambiguous</strong> if there exists at least one string w ∈ L(G) that has <strong>two or more distinct parse trees</strong> (equivalently: two different leftmost derivations, or two different rightmost derivations).
+  </div>
+
+  <h2>How to PROVE a Grammar is Ambiguous</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div>Find a <strong>specific string</strong> w ∈ L(G)</div></div>
+    <div class="step-row"><span class="step-number">2</span><div>Show <strong>two different parse trees</strong> (or two different leftmost derivations) for w</div></div>
+    <div class="step-row"><span class="step-number">3</span><div>Conclude: "Since there are two distinct parse trees for w, the grammar is ambiguous."</div></div>
+  </div>
+
+  <h2>Classic Example — Proving Ambiguity</h2>
+  <pre>
+Grammar:  S → S+S | S*S | a
+
+Prove this grammar is ambiguous using w = a+a*a.
+
+Leftmost Derivation 1:           Leftmost Derivation 2:
+  S ⟹ S+S                         S ⟹ S*S
+  ⟹ a+S                           ⟹ S+S*S
+  ⟹ a+S*S                         ⟹ a+S*S
+  ⟹ a+a*S                         ⟹ a+a*S
+  ⟹ a+a*a                         ⟹ a+a*a
+
+Parse Tree 1:          Parse Tree 2:
+      S                      S
+    / | \                  / | \
+   S  +  S                S  *  S
+   |    / \              / \    |
+   a   S * S            S  +  S a
+       |   |            |     |
+       a   a            a     a
+
+Two DIFFERENT parse trees for a+a*a → AMBIGUOUS ✓
+  </pre>
+
+  <h2>Proving Ambiguity: If-Then Statement</h2>
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 Proof Template</div>
+    "Consider the string w = [your string] ∈ L(G). We show two distinct leftmost derivations of w:<br><br>
+    Derivation 1: ...<br>
+    Derivation 2: ...<br><br>
+    Since these derivations produce different parse trees, the grammar G is ambiguous. □"
+  </div>
+
+  <h2>Inherently Ambiguous Languages</h2>
+  <p>A CFL is <strong>inherently ambiguous</strong> if every CFG that generates it is ambiguous. Example:</p>
+  <pre>
+L = {aⁱbʲcᵏ | i = j} ∪ {aⁱbʲcᵏ | j = k}
+
+Strings in the intersection (where i = j = k) always have two parse trees,
+regardless of which grammar you write.
+  </pre>
+
+  <div class="exam-q">
+    <div class="q-label">🎯 Common Exam Question</div>
+    <p>Is the grammar <code>S → SS | (S) | ε</code> ambiguous? Prove your answer.</p>
+    <pre>
+Yes, it is ambiguous. Consider w = ()().
+
+Derivation 1:
+  S ⟹ SS ⟹ (S)S ⟹ ()S ⟹ ()(S) ⟹ ()()
+
+Derivation 2:
+  S ⟹ SS ⟹ SSS ⟹ (S)SS ⟹ ()SS ⟹ ()(S)S ⟹ ()(S) ... 
+
+Different parse trees for "()()" → AMBIGUOUS ✓
+    </pre>
+  </div>
+</div>
+
+<!-- 7. UNAMBIGUOUS -->
+<div id="unamb" class="section">
+  <div class="page-title">8. Making Grammars Unambiguous</div>
+  <div class="page-subtitle">Chapter 5 — Removing Ambiguity</div>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">⚠️ Important Fact</div>
+    Not all ambiguous grammars can be made unambiguous. If the language itself is <strong>inherently ambiguous</strong>, no equivalent unambiguous grammar exists.
+  </div>
+
+  <h2>Strategy: Operator Precedence & Associativity</h2>
+  <p>The most common ambiguity in grammars comes from:</p>
+  <ul>
+    <li><strong>Operator precedence:</strong> Should * bind tighter than +?</li>
+    <li><strong>Associativity:</strong> Is + left-associative or right-associative?</li>
+  </ul>
+
+  <h3>Ambiguous Expression Grammar</h3>
+  <pre>
+E → E+E | E*E | (E) | id    ← AMBIGUOUS
+  </pre>
+
+  <h3>Unambiguous Version (Standard)</h3>
+  <pre>
+E → E+T | T          ← E handles + (lowest precedence, left-associative)
+T → T*F | F          ← T handles * (higher precedence, left-associative)
+F → (E) | id         ← F handles atoms and parentheses
+
+Rules:
+  • '+' has LOWER precedence than '*'  (handled at E level vs T level)
+  • Both operators are LEFT-ASSOCIATIVE (recursive on the LEFT: E→E+T, not E→T+E)
+  </pre>
+
+  <h2>Step-by-Step: Removing Ambiguity</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div><strong>Identify the source of ambiguity</strong> — usually operator precedence or associativity</div></div>
+    <div class="step-row"><span class="step-number">2</span><div><strong>Create a hierarchy of non-terminals</strong>, one for each precedence level (lowest at top)</div></div>
+    <div class="step-row"><span class="step-number">3</span><div><strong>Enforce associativity</strong> by making recursion left (for left-assoc) or right (for right-assoc)</div></div>
+    <div class="step-row"><span class="step-number">4</span><div><strong>Verify</strong> that the new grammar is unambiguous by checking that each string has a unique parse tree</div></div>
+  </div>
+
+  <h2>Dangling Else Problem</h2>
+  <pre>
+Ambiguous grammar for if-then-else:
+  S → if E then S | if E then S else S | other
+
+Unambiguous version:
+  S  → M | U          (M = matched, U = unmatched)
+  M  → if E then M else M | other
+  U  → if E then S | if E then M else U
+
+Rule: "else matches the closest unmatched if"
+  </pre>
+
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 Exam Tip</div>
+    To make an arithmetic grammar unambiguous:<br>
+    • Level 1 (bottom, highest prec): atoms — <code>F → id | (E)</code><br>
+    • Level 2: multiplication — <code>T → T*F | F</code><br>
+    • Level 3 (top, lowest prec): addition — <code>E → E+T | T</code>
+  </div>
+</div>
+
+<!-- 8. PDA BASICS -->
+<div id="pda-basic" class="section">
+  <div class="page-title">8. Pushdown Automata (PDA) — Basics</div>
+  <div class="page-subtitle">Chapter 6 — Hopcroft et al.</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 What is a PDA?</div>
+    A <strong>Pushdown Automaton</strong> is a finite automaton equipped with an <strong>infinite stack</strong>. The stack gives it the power to recognize Context-Free Languages (which DFAs cannot). PDAs are to CFLs what DFAs are to regular languages.
+  </div>
+
+  <h2>Informal Description</h2>
+  <p>A PDA consists of:</p>
+  <ul>
+    <li>A <strong>finite control</strong> (states, like a DFA)</li>
+    <li>An <strong>input tape</strong> (read left-to-right)</li>
+    <li>A <strong>stack</strong> (push/pop operations, LIFO)</li>
+  </ul>
+
+  <h2>Formal Definition</h2>
+  <div class="callout callout-def">
+    <div class="callout-label">📖 PDA 7-Tuple</div>
+    A PDA is a 7-tuple <code>P = (Q, Σ, Γ, δ, q₀, Z₀, F)</code> where:<br><br>
+    • <strong>Q</strong> = finite set of states<br>
+    • <strong>Σ</strong> = input alphabet<br>
+    • <strong>Γ</strong> = stack alphabet<br>
+    • <strong>δ</strong> = transition function: <code>Q × (Σ ∪ {ε}) × Γ → finite subsets of Q × Γ*</code><br>
+    • <strong>q₀ ∈ Q</strong> = initial state<br>
+    • <strong>Z₀ ∈ Γ</strong> = initial stack symbol (bottom-of-stack marker)<br>
+    • <strong>F ⊆ Q</strong> = set of accepting states
+  </div>
+
+  <h2>PDA vs DFA</h2>
+  <table>
+    <tr><th>Feature</th><th>DFA/NFA</th><th>PDA</th></tr>
+    <tr><td>Memory</td><td>None (only states)</td><td>Infinite stack</td></tr>
+    <tr><td>Recognizes</td><td>Regular Languages</td><td>Context-Free Languages</td></tr>
+    <tr><td>Determinism</td><td>Both DFA and NFA</td><td>Usually nondeterministic</td></tr>
+    <tr><td>Transition uses</td><td>Current state + input</td><td>State + input + top of stack</td></tr>
+  </table>
+
+  <h2>Two Acceptance Modes</h2>
+  <ul>
+    <li><strong>Acceptance by final state:</strong> PDA accepts if it reaches a final state after consuming all input</li>
+    <li><strong>Acceptance by empty stack:</strong> PDA accepts if the stack becomes empty after consuming all input</li>
+  </ul>
+  <p>Both modes are <strong>equivalent</strong> — any PDA accepting by one mode can be converted to accept by the other.</p>
+</div>
+
+<!-- 9. PDA ACTIONS & DELTA -->
+<div id="pda-action" class="section">
+  <div class="page-title">9. PDA Actions & Transition Function δ</div>
+  <div class="page-subtitle">Chapter 6 — HOT TOPIC</div>
+
+  <h2>The Transition Function δ</h2>
+  <div class="callout callout-def">
+    <div class="callout-label">📖 Notation</div>
+    <code>δ(q, a, X) = {(p, γ), ...}</code><br><br>
+    Meaning: "In state <strong>q</strong>, reading input symbol <strong>a</strong> (or ε for epsilon-transition), with <strong>X</strong> on top of stack — move to state <strong>p</strong> and replace X with string <strong>γ</strong> on the stack."
+  </div>
+
+  <h2>Stack Operations via δ</h2>
+  <table>
+    <tr><th>γ in δ(q,a,X)</th><th>Stack Operation</th><th>Meaning</th></tr>
+    <tr><td><code>ε</code></td><td>POP</td><td>Remove X from stack (push nothing)</td></tr>
+    <tr><td><code>X</code></td><td>NO CHANGE</td><td>Replace X with X (stack unchanged)</td></tr>
+    <tr><td><code>YX</code></td><td>PUSH Y</td><td>Replace X with YX (Y is new top)</td></tr>
+    <tr><td><code>Y</code></td><td>REPLACE</td><td>Replace X with Y</td></tr>
+  </table>
+
+  <h2>Example PDA for {aⁿbⁿ | n ≥ 1}</h2>
+  <pre>
+States: Q = {q₀, q₁, q₂}
+Input alphabet: Σ = {a, b}
+Stack alphabet: Γ = {Z₀, A}
+Start: q₀,  Stack bottom: Z₀,  Final: q₂
+
+Transition function δ:
+
+  δ(q₀, a, Z₀) = {(q₀, AZ₀)}   // read 'a', push A onto Z₀
+  δ(q₀, a, A)  = {(q₀, AA)}    // read 'a', push another A
+  δ(q₀, b, A)  = {(q₁, ε)}     // read 'b', pop A (switch to q₁)
+  δ(q₁, b, A)  = {(q₁, ε)}     // read 'b', pop A
+  δ(q₁, ε, Z₀) = {(q₂, Z₀)}   // empty input, go to accept state
+
+Intuition:
+  • Phase 1 (q₀): Push an A for each 'a' read
+  • Phase 2 (q₁): Pop an A for each 'b' read
+  • Accept if stack has only Z₀ left when input is done
+  </pre>
+
+  <h2>Epsilon Transitions (ε-moves)</h2>
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 ε-Transitions</div>
+    <code>δ(q, ε, X) = {(p, γ)}</code> — PDA can move from q to p, replacing X with γ, WITHOUT reading any input symbol. This is called a <strong>spontaneous move</strong> or <strong>ε-move</strong>.
+  </div>
+
+  <h2>Instantaneous Description (ID)</h2>
+  <p>An ID captures the complete configuration of a PDA at any moment:</p>
+  <pre>
+  ID = (q, w, γ)
+  where:
+    q = current state
+    w = remaining input string
+    γ = current stack contents (top is leftmost)
+
+Example for {aⁿbⁿ}, input "aabb":
+  (q₀, aabb, Z₀)
+  ⊢ (q₀, abb, AZ₀)   [read a, push A]
+  ⊢ (q₀, bb, AAZ₀)   [read a, push A]
+  ⊢ (q₁, b, AZ₀)     [read b, pop A]
+  ⊢ (q₁, ε, Z₀)      [read b, pop A]
+  ⊢ (q₂, ε, Z₀)      [ε-move to accept]
+
+Final state q₂ reached → "aabb" ACCEPTED ✓
+  </pre>
+</div>
+
+<!-- 10. PDA TRANSITION DIAGRAM -->
+<div id="pda-diagram" class="section">
+  <div class="page-title">10. PDA Transition Diagrams</div>
+  <div class="page-subtitle">Chapter 6 — HOT TOPIC</div>
+
+  <h2>Diagram Notation</h2>
+  <div class="callout callout-def">
+    <div class="callout-label">📖 Edge Label Notation</div>
+    Each edge in a PDA transition diagram is labeled: <code>a, X / γ</code><br><br>
+    • <strong>a</strong> = input symbol read (or ε for epsilon move)<br>
+    • <strong>X</strong> = symbol popped from stack top<br>
+    • <strong>γ</strong> = string pushed onto stack (leftmost = new top)
+  </div>
+
+  <h2>Reading Edge Labels</h2>
+  <table>
+    <tr><th>Label</th><th>Meaning</th></tr>
+    <tr><td><code>a, X/YX</code></td><td>Read 'a', pop X, push YX (so Y is on top)</td></tr>
+    <tr><td><code>b, A/ε</code></td><td>Read 'b', pop A, push nothing (POP operation)</td></tr>
+    <tr><td><code>ε, Z₀/Z₀</code></td><td>No input read, keep Z₀ (used for ε-transitions to accept)</td></tr>
+    <tr><td><code>a, X/X</code></td><td>Read 'a', peek at X without changing it</td></tr>
+  </table>
+
+  <h2>Diagram for PDA accepting {aⁿbⁿ | n ≥ 1}</h2>
+  <pre>
+            a,Z₀/AZ₀     b,A/ε        ε,Z₀/Z₀
+   ──►  (q₀) ─────────► (q₀) ──────► (q₁) ──────► ((q₂))
+          │    a,A/AA ──► │
+          └───────────────┘
+  
+  More cleanly:
+  
+  State q₀:
+    On input a, stack top Z₀ → push A, stay in q₀   [a, Z₀/AZ₀]
+    On input a, stack top A  → push A, stay in q₀   [a, A/AA]
+    On input b, stack top A  → pop A, go to q₁       [b, A/ε]
+  
+  State q₁:
+    On input b, stack top A  → pop A, stay in q₁    [b, A/ε]
+    On ε, stack top Z₀       → go to q₂ (accept)   [ε, Z₀/Z₀]
+  
+  State q₂: ACCEPT STATE (double circle)
+  </pre>
+
+  <h2>Diagram for PDA accepting Palindromes {wwᴿ | w ∈ {a,b}*}</h2>
+  <pre>
+States: q₀ (push phase), q₁ (pop phase), q₂ (accept)
+
+Transitions:
+  q₀: a,Z₀/AZ₀  → q₀     (push A for 'a')
+  q₀: b,Z₀/BZ₀  → q₀     (push B for 'b')
+  q₀: a,A/AA    → q₀      (push A for 'a')
+  q₀: b,B/BB    → q₀      (push B for 'b')
+  q₀: a,B/BA    → q₀
+  q₀: b,A/AB    → q₀
+  q₀: ε,Z₀/Z₀  → q₁      (nondeterministic guess: switch to pop phase)
+  q₀: ε,A/A    → q₁       (guess midpoint)
+  q₀: ε,B/B    → q₁       (guess midpoint)
+  q₁: a,A/ε   → q₁        (match 'a' with A)
+  q₁: b,B/ε   → q₁        (match 'b' with B)
+  q₁: ε,Z₀/Z₀ → q₂        (empty input, go to accept)
+  </pre>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">📝 Drawing Tips</div>
+    • Double circle = accepting state<br>
+    • Arrow into state = initial state<br>
+    • Multiple edges between same two states = just stack multiple labels<br>
+    • Always label: input symbol / stack-top / new stack push (or ε)
+  </div>
+</div>
+
+<!-- 11. STRING ACCEPTANCE -->
+<div id="pda-string" class="section">
+  <div class="page-title">11. Does a String get Accepted by a PDA?</div>
+  <div class="page-subtitle">Chapter 6 — Tracing IDs</div>
+
+  <h2>Method: Trace the Instantaneous Descriptions (IDs)</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div>Start with the initial ID: <code>(q₀, w, Z₀)</code> where w is the input string</div></div>
+    <div class="step-row"><span class="step-number">2</span><div>Apply valid transitions using <code>⊢</code> notation</div></div>
+    <div class="step-row"><span class="step-number">3</span><div>If you reach <code>(f, ε, γ)</code> for any final state f with remaining input ε — <strong>ACCEPTED</strong></div></div>
+    <div class="step-row"><span class="step-number">4</span><div>If no valid transitions exist and you haven't accepted — <strong>REJECTED</strong></div></div>
+  </div>
+
+  <h2>Example: Does "aabb" get accepted by PDA for {aⁿbⁿ}?</h2>
+  <pre>
+PDA transitions (from previous section):
+  δ(q₀, a, Z₀) = (q₀, AZ₀)
+  δ(q₀, a, A)  = (q₀, AA)
+  δ(q₀, b, A)  = (q₁, ε)
+  δ(q₁, b, A)  = (q₁, ε)
+  δ(q₁, ε, Z₀) = (q₂, Z₀)
+
+Trace:
+  (q₀, aabb, Z₀)
+  ⊢ (q₀, abb,  AZ₀)    [a, Z₀/AZ₀]
+  ⊢ (q₀, bb,   AAZ₀)   [a, A/AA]
+  ⊢ (q₁, b,    AZ₀)    [b, A/ε]
+  ⊢ (q₁, ε,    Z₀)     [b, A/ε]
+  ⊢ (q₂, ε,    Z₀)     [ε, Z₀/Z₀]
+
+Reached accepting state q₂ with empty input → "aabb" ACCEPTED ✓
+  </pre>
+
+  <h2>Example: Does "aab" get accepted?</h2>
+  <pre>
+  (q₀, aab, Z₀)
+  ⊢ (q₀, ab, AZ₀)
+  ⊢ (q₀, b,  AAZ₀)
+  ⊢ (q₁, ε,  AZ₀)     [b pops one A]
+
+  Remaining input: ε  but  Stack = AZ₀ (not empty, and q₁ is not accepting)
+
+No accepting configuration reachable → "aab" REJECTED ✗
+  </pre>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">📝 Exam Strategy</div>
+    For nondeterministic PDAs: if ANY sequence of ID transitions leads to acceptance, the string is accepted. You don't need ALL paths to accept — just ONE.
+  </div>
+</div>
+
+<!-- 12. CNF -->
+<div id="cnf" class="section">
+  <div class="page-title">12. Chomsky Normal Form (CNF)</div>
+  <div class="page-subtitle">Chapter 7 — HOT TOPIC (Exercises 7.1.2–7.1.5)</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 CNF Definition</div>
+    A CFG is in <strong>Chomsky Normal Form (CNF)</strong> if every production is of one of these forms:<br><br>
+    1. <code>A → BC</code> (variable produces exactly two variables)<br>
+    2. <code>A → a</code> (variable produces exactly one terminal)<br>
+    3. <code>S → ε</code> (only the start symbol can produce ε, and ONLY if ε ∈ L(G))
+  </div>
+
+  <h2>a) Is this Grammar in CNF? — Checklist</h2>
+  <p>Check each production. It must be one of:</p>
+  <ul>
+    <li>✅ <code>A → BC</code> (exactly two variables on right)</li>
+    <li>✅ <code>A → a</code> (exactly one terminal on right)</li>
+    <li>✅ <code>S → ε</code> (only if ε ∈ L(G))</li>
+    <li>❌ <code>A → aB</code> — has mix of terminal + variable → NOT CNF</li>
+    <li>❌ <code>A → BCD</code> — three variables → NOT CNF</li>
+    <li>❌ <code>A → ε</code> (where A is not start) → NOT CNF</li>
+    <li>❌ <code>A → B</code> (unit production) → NOT CNF</li>
+  </ul>
+
+  <h2>b) Converting CFG to CNF — Full Algorithm</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div><strong>Eliminate ε-productions</strong> (except S → ε if needed)</div></div>
+    <div class="step-row"><span class="step-number">2</span><div><strong>Eliminate unit productions</strong> (A → B where both are variables)</div></div>
+    <div class="step-row"><span class="step-number">3</span><div><strong>Eliminate useless symbols</strong> (variables that can't derive terminals)</div></div>
+    <div class="step-row"><span class="step-number">4</span><div><strong>Convert long productions</strong>: A → BCD... → introduce new variables</div></div>
+    <div class="step-row"><span class="step-number">5</span><div><strong>Fix terminal-in-body issue</strong>: replace terminals in mixed productions with new variables</div></div>
+  </div>
+
+  <h2>Step-by-Step Example</h2>
+  <pre>
+Original Grammar:
+  S → ASB | ε
+  A → aAS | a
+  B → SbS | A | bb
+
+─────────────────────────────────────────────────────
+STEP 1: Eliminate ε-productions
+─────────────────────────────────────────────────────
+Find nullable variables: S (S → ε), so S is nullable.
+
+For every production with S in body, add version without S:
+  S → ASB | AB | ε       (removed inner S from ASB)
+  A → aAS | aA | a | aS | a    simplified: A → aAS | aA | aS | a
+  B → SbS | bS | Sb | b | A | bb
+
+Keep S → ε (since ε ∈ L(G)).
+
+─────────────────────────────────────────────────────
+STEP 2: Eliminate unit productions
+─────────────────────────────────────────────────────
+B → A is a unit production.
+Find what A produces: aAS | aA | aS | a
+Add to B: B → aAS | aA | aS | a | SbS | bS | Sb | b | bb
+Remove B → A.
+
+─────────────────────────────────────────────────────
+STEP 3: Eliminate useless symbols (check reachability)
+─────────────────────────────────────────────────────
+All variables {S, A, B} are reachable and generate terminals. No removal needed.
+
+─────────────────────────────────────────────────────
+STEP 4 & 5: Convert to CNF form
+─────────────────────────────────────────────────────
+For each terminal 'a', 'b' in mixed rules, introduce:
+  T_a → a
+  T_b → b
+
+For S → ASB (3 symbols), introduce new variable:
+  S → A(SB)  → S → A·D₁,  D₁ → SB    ← 2 symbols each ✓
+
+For each long production, break it:
+  A → aAS   →  A → T_a·A₁,  A₁ → AS     where T_a → a
+  A → aA    →  A → T_a·A    ← already 2 ✓
+  A → aS    →  A → T_a·S    ← already 2 ✓
+  A → a     →  A → a        ← already CNF ✓
+
+Final CNF Grammar:
+  S → AD₁ | AB | ε
+  D₁ → SB
+  A → T_a·A₁ | T_a·A | T_a·S | a
+  A₁ → AS
+  B → ... (similarly broken down)
+  T_a → a
+  T_b → b
+  </pre>
+
+  <h2>Quick Reference: CNF Conversion Rules</h2>
+  <table>
+    <tr><th>Original Form</th><th>CNF Conversion</th></tr>
+    <tr><td><code>A → aB</code></td><td><code>A → Tₐ B</code>, add <code>Tₐ → a</code></td></tr>
+    <tr><td><code>A → BCD</code></td><td><code>A → BD₁</code>, <code>D₁ → CD</code></td></tr>
+    <tr><td><code>A → BCDE</code></td><td><code>A → BD₁</code>, <code>D₁ → CD₂</code>, <code>D₂ → DE</code></td></tr>
+    <tr><td><code>A → B</code> (unit)</td><td>Replace with B's productions</td></tr>
+    <tr><td><code>A → ε</code> (A ≠ S)</td><td>Remove; add copies of rules without A</td></tr>
+  </table>
+
+  <div class="exam-q">
+    <div class="q-label">🎯 Exercise 7.1.2 Style</div>
+    <p>Convert the grammar <code>S → aAB, A → bBb, B → A | ε</code> to CNF.</p>
+    <pre>
+Step 1 — Nullable: B → ε, so B is nullable.
+         A → bBb | bb (add version without B)
+
+Step 2 — Unit: B → A → Replace B → A with B → bBb | bb
+         Remove B → A.
+
+Step 3 — Useless: none.
+
+Step 4 — Long/Mixed productions:
+  S → aAB  (terminal 'a' mixed) → S → Tₐ·A₁, A₁ → AB, Tₐ → a
+  A → bBb  → A → Tb·A₂, A₂ → Bb (or BTb), Tb → b
+  A → bb   → A → Tb·Tb
+  B → bBb  → same as A → bBb above
+  B → bb   → B → Tb·Tb
+
+Final CNF:
+  S  → Tₐ·A₁
+  A₁ → AB
+  A  → Tb·A₂ | Tb·Tb
+  A₂ → B·Tb
+  B  → Tb·A₂ | Tb·Tb
+  Tₐ → a
+  Tb → b
+    </pre>
+  </div>
+</div>
+
+<!-- 13. CHURCH-TURING -->
+<div id="church" class="section">
+  <div class="page-title">13. Church-Turing Thesis</div>
+  <div class="page-subtitle">Chapter 8 — Hopcroft et al.</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 The Church-Turing Thesis (Informal)</div>
+    <strong>"Every effectively computable function is Turing-computable."</strong><br><br>
+    In other words: any problem that can be solved by an algorithm (any computational model) can also be solved by a Turing Machine. The TM is the most powerful computational model — it captures the notion of "algorithm" itself.
+  </div>
+
+  <h2>Why is it a "Thesis" and not a "Theorem"?</h2>
+  <p>A theorem requires formal proof. "Effectively computable" is an <strong>informal, intuitive concept</strong> — it cannot be formally defined without circular reasoning. Therefore, the Church-Turing Thesis is an <em>empirical claim</em>, not a mathematical theorem. It has never been disproved, and every known model of computation has been shown equivalent to Turing Machines.</p>
+
+  <h2>Historical Context</h2>
+  <ul>
+    <li><strong>Alonzo Church (1936)</strong>: Defined computability via the λ-calculus and showed it equivalent to recursion.</li>
+    <li><strong>Alan Turing (1936)</strong>: Independently defined the Turing Machine and showed it equivalent to Church's λ-calculus.</li>
+    <li>Both arrived at the same model of computation independently → strong evidence the thesis is correct.</li>
+  </ul>
+
+  <h2>Implications</h2>
+  <ul>
+    <li>If a problem has no TM solution, it has no algorithmic solution at all.</li>
+    <li>Problems like the <strong>Halting Problem</strong> are unsolvable — no TM (= no algorithm) can decide them.</li>
+    <li>All physically realizable computers are equivalent to TMs in computational power.</li>
+  </ul>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">📝 Exam Note</div>
+    The Church-Turing Thesis is not provable; it is a hypothesis/belief about the nature of computation. Exam questions typically ask you to (a) state it, (b) explain why it's a thesis and not theorem, and (c) list equivalent models.
+  </div>
+
+  <h2>Equivalent Computational Models</h2>
+  <p>All of the following have been proven equivalent to Turing Machines:</p>
+  <div class="tag-grid">
+    <span class="tag tag-green">Lambda Calculus</span>
+    <span class="tag tag-green">Recursive Functions</span>
+    <span class="tag tag-green">Multi-tape TM</span>
+    <span class="tag tag-green">Nondeterministic TM</span>
+    <span class="tag tag-green">RAM Model</span>
+    <span class="tag tag-green">Post Correspondence</span>
+  </div>
+</div>
+
+<!-- 14. TURING MACHINE DETAILS -->
+<div id="tm-detail" class="section">
+  <div class="page-title">14. Turing Machine — Full Details</div>
+  <div class="page-subtitle">Chapter 8 — HOT TOPIC</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 TM Formal Definition</div>
+    A TM is a 7-tuple <code>M = (Q, Σ, Γ, δ, q₀, B, F)</code> where:<br><br>
+    • <strong>Q</strong> = finite set of states<br>
+    • <strong>Σ</strong> = input alphabet (Σ ⊂ Γ, B ∉ Σ)<br>
+    • <strong>Γ</strong> = tape alphabet (Γ ⊇ Σ, includes blank B)<br>
+    • <strong>δ</strong> = transition function: <code>Q × Γ → Q × Γ × {L, R}</code><br>
+    • <strong>q₀ ∈ Q</strong> = start state<br>
+    • <strong>B ∈ Γ</strong> = blank symbol<br>
+    • <strong>F ⊆ Q</strong> = accepting states
+  </div>
+
+  <h2>TM Components</h2>
+  <table>
+    <tr><th>Component</th><th>Description</th></tr>
+    <tr><td>Finite Control</td><td>The "brain" — current state</td></tr>
+    <tr><td>Tape</td><td>Infinite in both directions; holds input + workspace</td></tr>
+    <tr><td>Read/Write Head</td><td>Scans one cell at a time; can read and write</td></tr>
+    <tr><td>Blank (B)</td><td>Fills all cells not containing input</td></tr>
+  </table>
+
+  <h2>How a TM Works</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div>TM starts in state q₀, head at leftmost input symbol</div></div>
+    <div class="step-row"><span class="step-number">2</span><div>Read symbol X under head → apply <code>δ(q, X) = (p, Y, D)</code></div></div>
+    <div class="step-row"><span class="step-number">3</span><div>Write Y in current cell, move head in direction D (L=left, R=right)</div></div>
+    <div class="step-row"><span class="step-number">4</span><div>Move to state p</div></div>
+    <div class="step-row"><span class="step-number">5</span><div>If state ∈ F → <strong>ACCEPT</strong>; if no transition defined → <strong>REJECT/HALT</strong></div></div>
+  </div>
+
+  <h2>TM Transition Function</h2>
+  <pre>
+Notation: δ(q, X) = (p, Y, D)
+  q = current state
+  X = symbol currently under head
+  p = next state
+  Y = symbol written to tape (replaces X)
+  D = head direction: L (left) or R (right)
+
+Example: δ(q₀, a) = (q₁, b, R)
+  "In state q₀, reading 'a': go to q₁, write 'b', move RIGHT"
+  </pre>
+
+  <h2>Difference Between TM Types</h2>
+  <table>
+    <tr><th>Type</th><th>Key Difference</th><th>Power</th></tr>
+    <tr><td>Standard TM</td><td>Single tape, deterministic</td><td>Base model</td></tr>
+    <tr><td>Multi-tape TM</td><td>Multiple tapes + heads</td><td>Same as standard (polynomial speedup only)</td></tr>
+    <tr><td>Nondeterministic TM (NTM)</td><td>Multiple transitions per state</td><td>Same as standard (accepts same languages)</td></tr>
+    <tr><td>Two-way infinite tape</td><td>Tape extends left and right</td><td>Same as standard</td></tr>
+    <tr><td>Semi-infinite tape</td><td>Tape extends right only</td><td>Same as standard</td></tr>
+  </table>
+
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 Key Difference Summary</div>
+    All variants of TMs (multi-tape, nondeterministic, etc.) recognize the <strong>same class of languages</strong> as the standard TM. They differ only in <strong>efficiency</strong>, not power.
+  </div>
+
+  <h2>Language Classes and TMs</h2>
+  <table>
+    <tr><th>Language Class</th><th>Recognized By</th></tr>
+    <tr><td>Regular</td><td>DFA / NFA</td></tr>
+    <tr><td>Context-Free</td><td>PDA</td></tr>
+    <tr><td>Context-Sensitive</td><td>Linear Bounded Automaton (LBA)</td></tr>
+    <tr><td>Recursively Enumerable</td><td>Turing Machine (accepts, but may not halt on rejection)</td></tr>
+    <tr><td>Recursive (Decidable)</td><td>TM that always halts (decider)</td></tr>
+  </table>
+
+  <h2>TM Example: Accept {0ⁿ1ⁿ | n ≥ 1}</h2>
+  <pre>
+Strategy:
+  1. Mark a '0' with X, scan right to find a '1', mark it Y
+  2. Scan back left, find next unmarked '0'
+  3. Repeat until all 0's are matched
+  4. If all matched and no unmatched 1's remain → ACCEPT
+
+States: q₀(start), q₁(scan right for 1), q₂(scan left for 0), q₃(verify), qₐ(accept)
+
+δ(q₀, 0) = (q₁, X, R)     // Mark 0 as X, scan right
+δ(q₁, 0) = (q₁, 0, R)     // Skip unmatched 0's
+δ(q₁, Y) = (q₁, Y, R)     // Skip matched Y's
+δ(q₁, 1) = (q₂, Y, L)     // Mark 1 as Y, scan left
+δ(q₂, 0) = (q₂, 0, L)     // Scan left past 0's
+δ(q₂, Y) = (q₂, Y, L)     // Scan left past Y's
+δ(q₂, X) = (q₀, X, R)     // Found leftmost X, go right for next 0
+δ(q₀, Y) = (q₃, Y, R)     // All 0's matched; verify no 1's remain
+δ(q₃, Y) = (q₃, Y, R)     // Skip Y's
+δ(q₃, B) = (qₐ, B, R)     // Blank = end of input → ACCEPT
+  </pre>
+</div>
+
+<!-- 15. TM IDs -->
+<div id="tm-id" class="section">
+  <div class="page-title">15. TM IDs & Simulations (Exercise 8.2)</div>
+  <div class="page-subtitle">Chapter 8 — HOT TOPIC</div>
+
+  <h2>Instantaneous Description (ID) of a TM</h2>
+  <div class="callout callout-def">
+    <div class="callout-label">📖 TM ID Notation</div>
+    A TM ID is written as: <code>α q β</code><br><br>
+    • <strong>α</strong> = tape contents to the LEFT of the head (string)<br>
+    • <strong>q</strong> = current state<br>
+    • <strong>β</strong> = tape contents from head position to the RIGHT (string starting at head symbol)<br><br>
+    The head is positioned at the FIRST symbol of β.
+  </div>
+
+  <h2>ID Transitions (⊢)</h2>
+  <pre>
+If δ(q, X) = (p, Y, R):    (Write Y, move Right)
+  α q Xβ  ⊢  αY p β
+
+If δ(q, X) = (p, Y, L):    (Write Y, move Left)
+  αZ q Xβ  ⊢  α p ZYβ    (Z is the symbol now under head)
+
+Special cases:
+  If head is at leftmost, going Left: stays at leftmost (or undefined, based on model)
+  If β is empty (head at blank): treat X = B
+  </pre>
+
+  <h2>Example: Simulate TM on "0011"</h2>
+  <pre>
+TM for {0ⁿ1ⁿ} from previous section.
+
+Initial ID:  q₀ 0011
+
+Step 1: δ(q₀, 0) = (q₁, X, R)
+  q₀ 0011  ⊢  X q₁ 011
+
+Step 2: δ(q₁, 0) = (q₁, 0, R)
+  X q₁ 011  ⊢  X0 q₁ 11
+
+Step 3: δ(q₁, 1) = (q₂, Y, L)
+  X0 q₁ 11  ⊢  X q₂ 0Y1
+
+Step 4: δ(q₂, 0) = (q₂, 0, L)
+  X q₂ 0Y1  ⊢  q₂ X0Y1
+
+Step 5: δ(q₂, X) = (q₀, X, R)
+  q₂ X0Y1  ⊢  X q₀ 0Y1
+
+Step 6: δ(q₀, 0) = (q₁, X, R)
+  X q₀ 0Y1  ⊢  XX q₁ Y1
+
+Step 7: δ(q₁, Y) = (q₁, Y, R)
+  XX q₁ Y1  ⊢  XXY q₁ 1
+
+Step 8: δ(q₁, 1) = (q₂, Y, L)
+  XXY q₁ 1  ⊢  XX q₂ YY
+
+Step 9: δ(q₂, Y) = (q₂, Y, L)
+  XX q₂ YY  ⊢  X q₂ XYY
+
+Step 10: δ(q₂, X) = (q₀, X, R)
+  X q₂ XYY  ⊢  XX q₀ YY
+
+Step 11: δ(q₀, Y) = (q₃, Y, R)
+  XX q₀ YY  ⊢  XXY q₃ Y
+
+Step 12: δ(q₃, Y) = (q₃, Y, R)
+  XXY q₃ Y  ⊢  XXYY q₃ B
+
+Step 13: δ(q₃, B) = (qₐ, B, R)
+  XXYY q₃ B  ⊢  XXYYB qₐ B
+
+Reached accepting state qₐ → "0011" ACCEPTED ✓
+  </pre>
+
+  <h2>Key Symbols & Formulation Terms</h2>
+  <table>
+    <tr><th>Symbol/Term</th><th>Meaning</th></tr>
+    <tr><td>⊢</td><td>One-step TM move (ID → next ID)</td></tr>
+    <tr><td>⊢*</td><td>Zero or more steps</td></tr>
+    <tr><td>B</td><td>Blank symbol (empty tape cell)</td></tr>
+    <tr><td>q₀ w</td><td>Initial ID for input string w</td></tr>
+    <tr><td>Halting configuration</td><td>ID where no transition is defined for current (state, symbol)</td></tr>
+    <tr><td>Accepting configuration</td><td>ID where current state ∈ F</td></tr>
+  </table>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">📝 Exam Tip — TM Specification vs Formulation</div>
+    • <strong>Formal specification:</strong> Give full 7-tuple with explicit δ table<br>
+    • <strong>High-level description:</strong> Describe algorithm in English (e.g., "mark 0's and 1's alternately")<br>
+    • <strong>Implementation level:</strong> Describe TM head movements and tape operations<br>
+    Exams may ask for any one of these levels — know how to write all three.
+  </div>
+</div>
+
+<!-- 16. DFA vs NFA -->
+<div id="dfa-nfa" class="section">
+  <div class="page-title">16. DFA vs NFA</div>
+  <div class="page-subtitle">Chapter 2 — Hopcroft et al.</div>
+
+  <h2>DFA (Deterministic Finite Automaton)</h2>
+  <div class="callout callout-def">
+    <div class="callout-label">📖 DFA Definition</div>
+    A DFA is a 5-tuple <code>M = (Q, Σ, δ, q₀, F)</code> where:<br>
+    • <strong>δ: Q × Σ → Q</strong> (exactly ONE next state for each (state, symbol) pair)
+  </div>
+
+  <h2>NFA (Nondeterministic Finite Automaton)</h2>
+  <div class="callout callout-def">
+    <div class="callout-label">📖 NFA Definition</div>
+    An NFA is a 5-tuple <code>M = (Q, Σ, δ, q₀, F)</code> where:<br>
+    • <strong>δ: Q × (Σ ∪ {ε}) → 2^Q</strong> (returns a SET of states, can be empty or multiple; allows ε-transitions)
+  </div>
+
+  <h2>DFA vs NFA Comparison</h2>
+  <table>
+    <tr><th>Feature</th><th>DFA</th><th>NFA</th></tr>
+    <tr><td>Transitions per (state, symbol)</td><td>Exactly 1</td><td>0, 1, or many</td></tr>
+    <tr><td>ε-transitions</td><td>Not allowed</td><td>Allowed</td></tr>
+    <tr><td>Acceptance</td><td>Unique path; accept if final state reached</td><td>Accept if ANY path leads to final state</td></tr>
+    <tr><td>States needed</td><td>Often more states</td><td>Often fewer states (more compact)</td></tr>
+    <tr><td>Power</td><td>Equal to NFA</td><td>Equal to DFA</td></tr>
+    <tr><td>Simulation</td><td>Easy (single path)</td><td>Harder (all paths)</td></tr>
+    <tr><td>Transition function range</td><td>Q</td><td>2^Q (power set)</td></tr>
+  </table>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">⚡ Most Important Fact</div>
+    DFA and NFA are <strong>equivalent in power</strong> — they recognize exactly the same class of languages (Regular Languages). Every NFA can be converted to an equivalent DFA via the <strong>subset construction</strong>.
+  </div>
+
+  <h2>NFA Acceptance Rule</h2>
+  <p>A string w is accepted by an NFA if there EXISTS at least one sequence of choices (state transitions) that leads to an accepting state after consuming all of w. The NFA does not need ALL paths to accept.</p>
+</div>
+
+<!-- 17. NFA DESIGN -->
+<div id="nfa-design" class="section">
+  <div class="page-title">17. NFA Design with Examples</div>
+  <div class="page-subtitle">Chapter 2 — Hopcroft et al.</div>
+
+  <h2>When NFAs are Useful</h2>
+  <p>NFAs are often much <strong>simpler to design</strong> than DFAs for the same language, because:</p>
+  <ul>
+    <li>You can "guess" when you're in the right situation (nondeterminism)</li>
+    <li>ε-transitions allow free moves between states</li>
+    <li>Missing transitions (go to empty set) = implicit dead/reject state</li>
+  </ul>
+
+  <h2>Example 1: Strings ending in "01"</h2>
+  <pre>
+L = {w ∈ {0,1}* | w ends in 01}
+
+NFA (3 states):
+
+  q₀ → q₀ on 0,1   (stay in q₀ for any input)
+  q₀ → q₁ on 0     (guess we're at the '0' of '01')
+  q₁ → q₂ on 1     (match the '1')
+  q₂ = ACCEPTING STATE
+
+Transition table:
+  State | 0        | 1
+  ──────────────────────
+  →q₀  | {q₀,q₁} | {q₀}
+   q₁  | {}       | {q₂}
+  *q₂  | {}       | {}
+  </pre>
+
+  <h2>Example 2: Strings containing "101" as substring</h2>
+  <pre>
+NFA (4 states: q₀, q₁, q₂, q₃):
+
+  q₀ → q₀ on 0,1      (stay before finding '1')
+  q₀ → q₁ on 1        (start matching '101')
+  q₁ → q₂ on 0        (matched '10')
+  q₂ → q₃ on 1        (matched '101')
+  q₃ → q₃ on 0,1      (stay in accept state)
+  q₃ = ACCEPTING
+  </pre>
+
+  <h2>Example 3: NFA with ε-transitions</h2>
+  <pre>
+L = {aⁿ | n = 0 or n is even}
+
+NFA using ε-transitions:
+  q₀ = start and accept (handles n=0)
+  q₀ -ε→ q₁             (guess we'll take 'aa')
+  q₁ -a→ q₂
+  q₂ -a→ q₁
+  q₁ = also accepting (after any even count of a's)
+
+Trace for "aaaa":
+  q₀ → q₁ (ε) → q₂ (a) → q₁ (a) → q₂ (a) → q₁ (a) ← accept!
+  </pre>
+
+  <h2>NFA Transition Diagram — Key Symbols</h2>
+  <div class="tag-grid">
+    <span class="tag tag-green">→ q₀ = Start state</span>
+    <span class="tag tag-yellow">((q)) = Accept state (double circle)</span>
+    <span class="tag tag-purple">ε-arrow = ε-transition</span>
+    <span class="tag tag-red">Missing edge = goes to ∅ (dead)</span>
+  </div>
+</div>
+
+<!-- 18. SUBSET CONSTRUCTION -->
+<div id="subset" class="section">
+  <div class="page-title">18. Subset Construction (NFA → DFA)</div>
+  <div class="page-subtitle">Chapter 2 — HOT TOPIC</div>
+
+  <div class="callout callout-def">
+    <div class="callout-label">📖 Subset Construction Algorithm</div>
+    Given an NFA N = (Q, Σ, δ_N, q₀, F_N), construct DFA D = (2^Q, Σ, δ_D, {q₀}, F_D) where:<br><br>
+    • DFA states = subsets of NFA states (power set 2^Q)<br>
+    • <code>δ_D(S, a) = ∪_{q ∈ S} δ_N(q, a)</code> (union of all NFA transitions)<br>
+    • DFA start state = ε-closure({q₀})<br>
+    • DFA accept states = all subsets containing at least one NFA accept state
+  </div>
+
+  <h2>ε-Closure</h2>
+  <div class="callout callout-tip">
+    <div class="callout-label">💡 ε-CLOSURE Definition</div>
+    <code>ε-closure(S)</code> = the set of all NFA states reachable from any state in S using <strong>only ε-transitions</strong> (zero or more ε-moves).<br><br>
+    Always: q ∈ ε-closure({q}) (every state is in its own ε-closure)
+  </div>
+
+  <h2>Full Algorithm Steps</h2>
+  <div class="step-box">
+    <div class="step-row"><span class="step-number">1</span><div>Compute <code>start = ε-closure({q₀})</code> — this is the DFA start state</div></div>
+    <div class="step-row"><span class="step-number">2</span><div>For each DFA state S (a set of NFA states) and each input symbol a:<br><code>δ_D(S, a) = ε-closure( ∪_{q∈S} δ_N(q, a) )</code></div></div>
+    <div class="step-row"><span class="step-number">3</span><div>Add any newly discovered subsets as new DFA states</div></div>
+    <div class="step-row"><span class="step-number">4</span><div>Repeat until no new states are found</div></div>
+    <div class="step-row"><span class="step-number">5</span><div>Mark any DFA state containing an NFA accepting state as a DFA <strong>accepting state</strong></div></div>
+  </div>
+
+  <h2>Worked Example</h2>
+  <pre>
+NFA for strings ending in "01":
+  States: {q₀, q₁, q₂}
+  δ_N:
+    δ(q₀, 0) = {q₀, q₁}
+    δ(q₀, 1) = {q₀}
+    δ(q₁, 0) = {}
+    δ(q₁, 1) = {q₂}
+    δ(q₂, 0) = {}
+    δ(q₂, 1) = {}
+  Accept: {q₂}
+
+No ε-transitions, so ε-closure(S) = S for all S.
+
+─────────────────────────────────────────────
+DFA Construction (Subset Construction Table):
+─────────────────────────────────────────────
+DFA Start state: {q₀}
+
+  DFA State    | On 0          | On 1
+  ─────────────────────────────────────────
+  {q₀}        | {q₀,q₁}      | {q₀}
+  {q₀,q₁}     | {q₀,q₁}      | {q₀,q₂}   *ACCEPT*
+  {q₀,q₂}     | {q₀,q₁}      | {q₀}
+  {q₀,q₁,q₂}  | {q₀,q₁}      | {q₀,q₂}
+
+DFA Accept states: any set containing q₂ → {q₀,q₂} and {q₀,q₁,q₂}
+
+Final DFA states: {q₀}, {q₀,q₁}, {q₀,q₂}*, {q₀,q₁,q₂}*
+  </pre>
+
+  <h2>Transition Diagram (DFA Result)</h2>
+  <pre>
+         0              1
+  →[q₀] ──────────► [q₀q₁] ─────────► *[q₀q₂]
+    │ ↑                │  ↑               │
+    └─┘ (on 1→itself)  └──┘ (on 0→self)  └──► [q₀q₁] on 0
+                                           └──► [q₀] on 1
+  </pre>
+
+  <div class="callout callout-warn">
+    <div class="callout-label">📝 Key Points</div>
+    • The empty set ∅ is a valid DFA state (dead/trap state — all transitions go back to ∅)<br>
+    • DFA can have at most 2ⁿ states for an n-state NFA<br>
+    • In practice, many of these states may be unreachable and can be dropped<br>
+    • A DFA state is accepting iff it contains AT LEAST ONE NFA accepting state
+  </div>
+
+  <div class="exam-q">
+    <div class="q-label">🎯 Common Exam Pattern</div>
+    <p>Convert this NFA to DFA using subset construction: NFA with states {A, B, C}, start A, accept C.</p>
+    <pre>
+Step 1: Start DFA state = ε-closure({A}) = {A}  (assume no ε-transitions)
+
+Step 2: Fill transition table:
+  - For each DFA state, apply each input symbol
+  - Compute the union of all NFA transitions for states in the set
+  - Apply ε-closure to the result
+
+Step 3: Mark any DFA state containing C as accepting.
+
+Tip: Build table row by row; each new subset encountered becomes a new row.
+    </pre>
+  </div>
+</div>
+
+</main>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const sec = document.getElementById(id);
+    if (sec) {
+      sec.classList.add('active');
+      sec.scrollIntoView ? window.scrollTo(0, 0) : null;
+    }
+    document.querySelectorAll('.nav-item').forEach(n => {
+      if (n.getAttribute('onclick') && n.getAttribute('onclick').includes(id)) {
+        n.classList.add('active');
+      }
+    });
+  }
+</script>
+</body>
+</html>
